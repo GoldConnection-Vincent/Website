@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Connection - Vincent</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #111;
+      color: #f5f5f5;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: gold;
+    }
+
+    nav a {
+      color: #f5f5f5;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: gold;
+    }
+
+    .cart {
+      cursor: pointer;
+      color: gold;
+      font-weight: bold;
+      margin-left: 1.5rem;
+      transition: 0.2s;
+    }
+
+    .cart:hover {
+      opacity: 0.8;
+    }
+
+    section {
+      padding: 100px 20px 60px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Home */
+    #home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1611162616305-4c7f5c3b2c67?auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #home h2 {
+      font-size: 2.5rem;
+      color: gold;
+      margin-bottom: 1rem;
+    }
+
+    #home p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      color: #ddd;
+    }
+
+    /* Shop */
+    #shop h2 {
+      text-align: center;
+      color: gold;
+      margin-bottom: 2rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .product {
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #222;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .product h3 {
+      margin-bottom: 0.3rem;
+      color: white;
+    }
+
+    .product p {
+      color: #ccc;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .price {
+      color: gold;
+      font-weight: bold;
+      margin-bottom: 0.8rem;
+    }
+
+    .add-to-cart {
+      background-color: gold;
+      color: #111;
+      font-weight: bold;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-to-cart:hover {
+      background-color: #f5d142;
+    }
+
+    /* About */
+    #about h2 {
+      text-align: center;
+      color: gold;
+      margin-bottom: 1.5rem;
+    }
+
+    #about p {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    /* Contact */
+    #contact h2 {
+      text-align: center;
+      color: gold;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, textarea {
+      background-color: #222;
+      border: 1px solid #333;
+      color: white;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      resize: none;
+    }
+
+    button {
+      background-color: gold;
+      color: #111;
+      font-weight: bold;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #f5d142;
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #888;
+      border-top: 1px solid #222;
+    }
+
+    .socials {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .socials a {
+      color: gold;
+      margin: 0 10px;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .cart-content {
+      background-color: #1a1a1a;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      position: relative;
+    }
+
+    .cart-content h3 {
+      color: gold;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.5rem;
+    }
+
+    .close-cart {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: gold;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 1rem;
+      color: gold;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gold Connection - Vincent</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <span class="cart" id="open-cart">🛒 <span id="cart-count">0</span></span>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>Preserve a Timeless Heritage, Forged in Metal</h2>
+    <p>Welcome to Gold Connection — where passion for precious metals and fine coins meets craftsmanship and history.</p>
+  </section>
+
+  <section id="shop">
+    <h2>Our Collection</h2>
+    <div class="product-grid">
+      <div class="product" data-name="Gold Liberty Coin" data-price="1200">
+        <img src="https://via.placeholder.com/250" alt="Gold Coin">
+        <h3>Gold Liberty Coin</h3>
+        <p>A rare collectible piece representing freedom and legacy.</p>
+        <div class="price">$1,200</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product" data-name="Silver Eagle Coin" data-price="450">
+        <img src="https://via.placeholder.com/250" alt="Silver Coin">
+        <h3>Silver Eagle Coin</h3>
+        <p>Crafted in fine silver with unmatched shine and purity.</p>
+        <div class="price">$450</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product" data-name="Collector’s Heritage Set" data-price="3000">
+        <img src="https://via.placeholder.com/250" alt="Collector Coin">
+        <h3>Collector’s Heritage Set</h3>
+        <p>A limited-edition set for true connoisseurs of coin art.</p>
+        <div class="price">$3,000</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Gold Connection</h2>
+    <p>
+      Founded by Vincent, Gold Connection is dedicated to preserving and sharing the timeless value of metal artistry. 
+      From rare collectibles to investment-grade coins, each piece represents a story — a connection to history, forged in gold and silver.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">X</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Gold Connection - Vincent. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cart-modal">
+    <div class="cart-content">
+      <button class="close-cart" id="close-cart">&times;</button>
+      <h3>Your Cart</h3>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="total" id="cart-total">Total: $0</div>
+      <button disabled>Checkout (Coming Soon)</button>
+    </div>
+  </div>
+
+  <script>
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    const cartCount = document.getElementById('cart-count');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const openCart = document.getElementById('open-cart');
+    const closeCart = document.getElementById('close-cart');
+    const cartModal = document.getElementById('cart-modal');
+
+    let cart = [];
+
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const product = button.closest('.product');
+        const name = product.dataset.name;
+        const price = parseFloat(product.dataset.price);
+
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+          existingItem.quantity++;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+
+        updateCart();
+        button.textContent = 'Added ✓';
+        setTimeout(() => button.textContent = 'Add to Cart', 1000);
+      });
+    });
+
+    function updateCart() {
+      cartItemsContainer.innerHTML = '';
+      let total = 0;
+      let count = 0;
+
+      cart.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.classList.add('cart-item');
+        itemDiv.innerHTML = `
+          <span>${item.name} × ${item.quantity}</span>
+          <span>$${(item.price * item.quantity).toLocaleString()}</span>
+        `;
+        cartItemsContainer.appendChild(itemDiv);
+        total += item.price * item.quantity;
+        count += item.quantity;
+      });
+
+      cartCount.textContent = count;
+      cartTotal.textContent = 'Total: $' + total.toLocaleString();
+    }
+
+    openCart.addEventListener('click', () => {
+      cartModal.style.display = 'flex';
+    });
+
+    closeCart.addEventListener('click', () => {
+      cartModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === cartModal) cartModal.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
